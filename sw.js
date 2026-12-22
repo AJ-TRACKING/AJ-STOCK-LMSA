@@ -1,7 +1,7 @@
 /* AJ STOCK LMSA — © 2026 AJ TRACKING - Jonathan Lema · tous droits réservés
    Garde l'écran d'accueil (logo, icônes) en mémoire pour un démarrage rapide.
    Les données du stock, elles, viennent toujours en direct de Google. */
-const CACHE = 'ajstock-v3';
+const CACHE = 'ajstock-v4';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'logo.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => {
