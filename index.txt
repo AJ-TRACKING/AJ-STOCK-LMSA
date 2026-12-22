@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- AJ STOCK LMSA — © 2026 AJ TRACKING - Jonathan Lema · tous droits réservés -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AJ STOCK LMSA</title>
+<meta name="author" content="Jonathan Lema">
+<meta name="copyright" content="© 2026 AJ TRACKING - Jonathan Lema · tous droits réservés">
+<meta name="theme-color" content="#0b2f57">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AJ STOCK LMSA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #0b2f57; overflow: hidden; }
+  body { padding-top: env(safe-area-inset-top); box-sizing: border-box;
+         font-family: -apple-system, system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+  #app { display: block; width: 100%; height: 100%; border: 0; background: #faf7f4; }
+  #splash { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; gap: 18px; color: #fff; text-align: center;
+            background: linear-gradient(135deg, #0b2f57, #124a86 55%, #1f6fc0);
+            transition: opacity .4s ease; padding: 24px; }
+  #splash.off { opacity: 0; pointer-events: none; }
+  #splash img { width: min(340px, 82vw); height: auto; }
+  #splash .msg { font-size: 16px; opacity: .9; margin: 0; }
+  #splash .copy { position: absolute; bottom: calc(18px + env(safe-area-inset-bottom)); left: 0; right: 0;
+                  font-size: 12px; opacity: .7; margin: 0; }
+  #splash button { font: inherit; font-weight: 700; color: #fff; background: #f0661a; border: 0;
+                   border-radius: 12px; padding: 12px 22px; display: none; }
+  .dots::after { content: ""; animation: d 1.2s steps(4) infinite; }
+  @keyframes d { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+</style>
+</head>
+<body>
+<div id="splash" role="status" aria-live="polite">
+  <img src="icons/logo.png" alt="AJ STOCK LMSA by AJ TRACKING">
+  <p class="msg"><span id="txt">Chargement</span><span class="dots" id="dots"></span></p>
+  <button id="retry" type="button">Réessayer</button>
+  <p class="copy">© 2026 AJ TRACKING - Jonathan Lema · tous droits réservés</p>
+</div>
+<iframe id="app" title="AJ STOCK LMSA" allow="camera; microphone; clipboard-read; clipboard-write; fullscreen"></iframe>
+<script>
+  /* ====== À REMPLIR : l'adresse de l'application web Apps Script (se termine par /exec) ====== */
+  const APP_URL = 'https://script.google.com/macros/s/AKfycbyEkTNX9hB4W10c1qoeWZW4F4BJu3MuG8KGkxKJgbTbwi3ZuH0j4tiZcpRsGhD8njTCOQ/exec';
+  /* ========================================================================================== */
+
+  const splash = document.getElementById('splash'), app = document.getElementById('app');
+  const txt = document.getElementById('txt'), dots = document.getElementById('dots'), retry = document.getElementById('retry');
+
+  function fail(m) { txt.textContent = m; dots.style.display = 'none'; retry.style.display = 'inline-block'; }
+  function start() {
+    if (!/^https:\/\/script\.google\.com\/.+\/exec/.test(APP_URL)) {
+      fail("L'adresse de l'application n'est pas encore renseignée dans index.html (APP_URL).");
+      return;
+    }
+    if (!navigator.onLine) { fail('Pas de connexion internet. Vérifiez le réseau.'); return; }
+    txt.textContent = 'Chargement'; dots.style.display = ''; retry.style.display = 'none';
+    splash.classList.remove('off');
+    app.src = APP_URL;
+  }
+  app.addEventListener('load', () => { if (app.src) setTimeout(() => splash.classList.add('off'), 350); });
+  retry.addEventListener('click', start);
+  window.addEventListener('online', () => { if (!app.src || retry.style.display !== 'none') start(); });
+  start();
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
