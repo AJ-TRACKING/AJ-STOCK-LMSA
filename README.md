@@ -10,7 +10,7 @@ et un écran de démarrage.
 - `index.html` : l'application (renseigner `APP_URL` avec l'adresse /exec d'Apps Script)
 - `manifest.webmanifest` : nom, icônes et couleurs pour l'installation
 - `sw.js` : démarrage rapide (le stock reste toujours en direct)
-- `icons/` : icônes et logo
+- `icon-*.png`, `logo.png` : icônes et logo (à la racine du dépôt)
 
 ## Mise à jour
 Les changements de l'application se font dans Apps Script (Nouvelle version du déploiement).
